@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="mcp-lite-kit banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0F1A"/>
+      <stop offset="55%" stop-color="#1A1438"/>
+      <stop offset="100%" stop-color="#0F2A3D"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <circle cx="1060" cy="80" r="145" fill="#A78BFA" fill-opacity="0.1"/>
+  <g transform="translate(86, 86)">
+    <rect x="0" y="0" width="136" height="136" rx="28" fill="#13162D" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="2"/>
+    <rect x="28" y="48" width="32" height="40" rx="8" fill="#A78BFA"/>
+    <rect x="76" y="48" width="32" height="40" rx="8" fill="#38BDF8"/>
+    <line x1="60" y1="68" x2="76" y2="68" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="260" y="136" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="54" font-weight="800">
+    mcp-lite-kit
+  </text>
+  <rect x="260" y="152" width="350" height="4" rx="2" fill="url(#accent)"/>
+  <text x="260" y="190" fill="#CBD5E1" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="22">
+    Zero-dependency Model Context Protocol (MCP) server kit &amp; protocol validator
+  </text>
+  <g transform="translate(260, 220)" font-family="monospace" font-size="15" font-weight="600">
+    <rect x="0" y="0" width="150" height="34" rx="17" fill="#1E293B" stroke="#A78BFA" stroke-opacity="0.5"/>
+    <text x="75" y="22" text-anchor="middle" fill="#DDD6FE">JSON-RPC 2.0</text>
+    <rect x="164" y="0" width="154" height="34" rx="17" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.5"/>
+    <text x="241" y="22" text-anchor="middle" fill="#7DD3FC">Stdio Servers</text>
+    <rect x="332" y="0" width="150" height="34" rx="17" fill="#1E293B" stroke="#34D399" stroke-opacity="0.5"/>
+    <text x="407" y="22" text-anchor="middle" fill="#6EE7B7">Auto Validator</text>
+  </g>
+</svg>
