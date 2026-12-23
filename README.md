@@ -52,3 +52,11 @@ mcp-lite init my-tools
 ## License
 
 MIT License — see [LICENSE](LICENSE).
+
+## Protocol scope
+
+This experimental kit implements a narrow stdio tools subset of MCP 2024-11-05; it is not a full MCP SDK or compatibility certification. Validate it against your client version. JSON-RPC malformed requests and invalid tool parameters are rejected without terminating the process; notifications do not receive responses.
+
+## Maintenance
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [CHANGELOG.md](CHANGELOG.md).

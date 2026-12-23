@@ -1,4 +1,4 @@
-"""Spec-compliant zero-dependency MCP JSON-RPC 2.0 stdio server."""
+"""Minimal MCP JSON-RPC 2.0 stdio server (limited protocol subset)."""
 
 from __future__ import annotations
 
@@ -30,13 +30,23 @@ class McpServer:
         self._tools[tool.name] = tool
 
     def handle_request(self, req: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        req_id = req.get("id")
-        method = req.get("method", "")
-        params = req.get("params") or {}
+        def error(req_id, code, message):
+            return {"jsonrpc": "2.0", "id": req_id, "error": {"code": code, "message": message}}
 
-        # Notifications have no id and expect no response
-        if req_id is None and method.startswith("notifications/"):
+        if not isinstance(req, dict):
+            return error(None, -32600, "Invalid request")
+        req_id = req.get("id")
+        method = req.get("method")
+        if req.get("jsonrpc") != "2.0" or not isinstance(method, str):
+            return error(None, -32600, "Invalid request")
+        if "id" not in req:
+            # Valid notifications never receive a response.
             return None
+        if req_id is not None and (isinstance(req_id, bool) or not isinstance(req_id, (str, int, float))):
+            return error(None, -32600, "Invalid request id")
+        params = req.get("params", {})
+        if not isinstance(params, dict):
+            return error(req_id, -32602, "Expected object params")
 
         if method == "initialize":
             return {
@@ -65,7 +75,9 @@ class McpServer:
 
         if method == "tools/call":
             tool_name = params.get("name", "")
-            arguments = params.get("arguments") or {}
+            arguments = params.get("arguments", {})
+            if not isinstance(tool_name, str) or not isinstance(arguments, dict):
+                return error(req_id, -32602, "Invalid tool name or arguments")
             tool = self._tools.get(tool_name)
             if tool is None:
                 return {
@@ -88,7 +100,7 @@ class McpServer:
                     "jsonrpc": "2.0",
                     "id": req_id,
                     "result": {
-                        "content": [{"type": "text", "text": f"Tool error: {exc}"}],
+                        "content": [{"type": "text", "text": f"Tool error: {type(exc).__name__}"}],
                         "isError": True,
                     },
                 }
